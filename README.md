@@ -32,7 +32,7 @@ Unlike a typical MCP connector, this one ships **no server code of its own**. Ap
 
 The connector's `manifest.json` declares a `binary` server whose command is Safari Technology Preview's `safaridriver` launched with the `--mcp` flag. Claude Desktop spawns that binary and speaks MCP to it over stdio. All browser automation happens inside Safari's own WebKit process — there is no intermediary server.
 
-The `safaridriver` path is exposed as a configurable field so you can point at a non-standard STP install (or a future Safari build with `--mcp`) without rebuilding.
+The path is hardcoded to the standard STP location (`/Applications/Safari Technology Preview.app/Contents/MacOS/safaridriver`). If your STP lives elsewhere, or you want to point at a future Safari build with `--mcp`, edit the `command` in `manifest.json` and rebuild — or use the manual MCP config below.
 
 ---
 

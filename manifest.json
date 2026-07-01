@@ -4,7 +4,7 @@
 
   "name": "safari",
   "display_name": "Safari",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Drive Safari for web development and debugging — navigate, read page content, run JavaScript, capture screenshots, inspect console logs and network requests, and interact with the DOM.",
   "long_description": "Connects Claude to Safari's built-in MCP server, shipped by Apple inside Safari Technology Preview as `safaridriver --mcp`. This connector is a thin launcher for that native server — no custom server code, no external network calls, and no access to your personal Safari data (history, AutoFill, passwords).\n\n**What it does:**\n- Navigate to URLs and read extracted page text (WebKit text extraction)\n- Run JavaScript in the page and reference DOM elements by UID\n- Interact with the DOM: click, type, key presses, scroll, hover, select\n- Capture viewport or full-page screenshots\n- Read buffered console logs and list/inspect network requests\n- Manage tabs: list, create, switch, close\n- Respond to browser dialogs (alert/confirm/prompt)\n- Set viewport size and emulate CSS media types for responsive testing\n\n**Requirements:**\n- macOS\n- Safari Technology Preview (Release 247 or later)\n- Safari Settings > Advanced > \"Show features for web developers\" enabled\n- Safari Settings > Developer > \"Enable remote automation and external agents\" enabled",
 
@@ -23,19 +23,9 @@
     "type": "binary",
     "entry_point": "/Applications/Safari Technology Preview.app/Contents/MacOS/safaridriver",
     "mcp_config": {
-      "command": "${user_config.safaridriver_path}",
+      "command": "/Applications/Safari Technology Preview.app/Contents/MacOS/safaridriver",
       "args": ["--mcp"],
       "env": {}
-    }
-  },
-
-  "user_config": {
-    "safaridriver_path": {
-      "type": "file",
-      "title": "safaridriver path",
-      "description": "Path to the safaridriver binary that provides the --mcp server. The Safari MCP server currently ships only in Safari Technology Preview (Release 247+). Change this only if STP is installed somewhere non-standard, or to point at another Safari build once it gains --mcp support.",
-      "required": true,
-      "default": "/Applications/Safari Technology Preview.app/Contents/MacOS/safaridriver"
     }
   },
 
