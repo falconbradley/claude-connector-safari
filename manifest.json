@@ -1,0 +1,68 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/mcpb/main/mcpb-manifest.schema.json",
+  "manifest_version": "0.4",
+
+  "name": "safari",
+  "display_name": "Safari",
+  "version": "0.1.0",
+  "description": "Drive Safari for web development and debugging — navigate, read page content, run JavaScript, capture screenshots, inspect console logs and network requests, and interact with the DOM.",
+  "long_description": "Connects Claude to Safari's built-in MCP server, shipped by Apple inside Safari Technology Preview as `safaridriver --mcp`. This connector is a thin launcher for that native server — no custom server code, no external network calls, and no access to your personal Safari data (history, AutoFill, passwords).\n\n**What it does:**\n- Navigate to URLs and read extracted page text (WebKit text extraction)\n- Run JavaScript in the page and reference DOM elements by UID\n- Interact with the DOM: click, type, key presses, scroll, hover, select\n- Capture viewport or full-page screenshots\n- Read buffered console logs and list/inspect network requests\n- Manage tabs: list, create, switch, close\n- Respond to browser dialogs (alert/confirm/prompt)\n- Set viewport size and emulate CSS media types for responsive testing\n\n**Requirements:**\n- macOS\n- Safari Technology Preview (Release 247 or later)\n- Safari Settings > Advanced > \"Show features for web developers\" enabled\n- Safari Settings > Developer > \"Enable remote automation and external agents\" enabled",
+
+  "author": {
+    "name": "Brad"
+  },
+
+  "icon": "icon.png",
+  "icons": [
+    { "src": "icons/icon-128.png", "size": "128x128" },
+    { "src": "icons/icon-256.png", "size": "256x256" },
+    { "src": "icons/icon-512.png", "size": "512x512" }
+  ],
+
+  "server": {
+    "type": "binary",
+    "entry_point": "/Applications/Safari Technology Preview.app/Contents/MacOS/safaridriver",
+    "mcp_config": {
+      "command": "${user_config.safaridriver_path}",
+      "args": ["--mcp"],
+      "env": {}
+    }
+  },
+
+  "user_config": {
+    "safaridriver_path": {
+      "type": "file",
+      "title": "safaridriver path",
+      "description": "Path to the safaridriver binary that provides the --mcp server. The Safari MCP server currently ships only in Safari Technology Preview (Release 247+). Change this only if STP is installed somewhere non-standard, or to point at another Safari build once it gains --mcp support.",
+      "required": true,
+      "default": "/Applications/Safari Technology Preview.app/Contents/MacOS/safaridriver"
+    }
+  },
+
+  "tools": [
+    { "name": "navigate_to_url",         "description": "Navigate to a URL and return the loaded page's extracted content. Auto-creates a tab if none is open and waits for the navigation to complete." },
+    { "name": "get_page_content",        "description": "Extract the text content of a page using WebKit text extraction — the preferred way to read a page. Returns node UIDs for use with page_interactions and evaluate_javascript." },
+    { "name": "page_info",               "description": "Get information about the current page: URL, title, and loading state." },
+    { "name": "wait_for_navigation",     "description": "Wait for the current page to finish loading. Returns the final URL and title." },
+    { "name": "page_interactions",       "description": "Perform a batch of DOM interactions in sequence: click, type, keyPress, scroll, selectText, selectMenuItem, hover, highlightText. Returns a diff of page changes." },
+    { "name": "evaluate_javascript",     "description": "Execute JavaScript in the page and return the result. Use `$uid(N)` to reference DOM elements by their UID from get_page_content; runs inside a specific iframe when frameId is set." },
+    { "name": "screenshot",              "description": "Capture a screenshot of the current page and save it as a PNG (viewport by default, or full_page). Returns the file path." },
+    { "name": "browser_console_messages","description": "Return buffered console logs for the current or specified tab. Clears-and-returns by default." },
+    { "name": "list_network_requests",  "description": "List network request summaries (URL, method, status, timing) recorded by Web Inspector for the current or specified tab." },
+    { "name": "get_network_request",    "description": "Return full detail for a single recorded network request: headers, body (when text and within the size cap), and timing." },
+    { "name": "list_tabs",               "description": "List all open browser tabs with their handles, titles, and URLs." },
+    { "name": "create_tab",              "description": "Create a new browser tab, optionally loading a URL. Returns the UUID and info of the new tab." },
+    { "name": "switch_tab",              "description": "Switch to a different browser tab by its handle." },
+    { "name": "close_tab",               "description": "Close a browser tab by its handle." },
+    { "name": "browser_dialogs",         "description": "List and respond to browser dialogs (alert/confirm/prompt). Actions: list, respond (accept), dismiss (cancel); supply inputText for JS prompt dialogs." },
+    { "name": "set_viewport_size",       "description": "Set the browser viewport size in CSS pixels." },
+    { "name": "set_emulated_media",      "description": "Emulate a CSS media type (e.g. \"screen\" or \"print\") for responsive-design testing." }
+  ],
+
+  "keywords": ["safari", "webkit", "browser", "web", "devtools", "debugging", "automation", "screenshot", "javascript", "macos"],
+  "license": "MIT",
+
+  "compatibility": {
+    "platforms": ["darwin"]
+  }
+}

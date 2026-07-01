@@ -1,0 +1,21 @@
+# Build artifacts
+dist/
+build/
+
+# Dev files
+.git/
+.github/
+.env
+.env.*
+*.log
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Claude config (not part of the extension)
+.claude/
